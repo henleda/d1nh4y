@@ -1,0 +1,2 @@
+# Placeholder dependencies for the simulator service.
+

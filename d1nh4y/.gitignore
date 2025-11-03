@@ -1,0 +1,34 @@
+# General
+.DS_Store
+.env
+dist/
+tmp/
+logs/
+
+# Go
+bin/
+coverage.out
+
+# Python
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+.venv/
+
+# Node / TypeScript
+node_modules/
+*.log
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# VS Code / IDEs
+.idea/
+.vscode/
+
+# Build artifacts
+*.local
+*.db
+coverage/
+
