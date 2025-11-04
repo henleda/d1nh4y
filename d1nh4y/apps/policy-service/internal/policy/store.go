@@ -14,6 +14,7 @@ type Store interface {
 	List() ([]Policy, error)
 	Create(input Policy) (Policy, error)
 	Get(id string) (Policy, error)
+	Delete(id string) error
 }
 
 // InMemoryStore implements Store using an in-process map protected by a mutex.
@@ -69,5 +70,17 @@ func (s *InMemoryStore) Get(id string) (Policy, error) {
 		return Policy{}, ErrNotFound
 	}
 	return policy, nil
+}
+
+// Delete removes a policy by ID.
+func (s *InMemoryStore) Delete(id string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	if _, ok := s.policies[id]; !ok {
+		return ErrNotFound
+	}
+	delete(s.policies, id)
+	return nil
 }
 

@@ -4,6 +4,8 @@
 dist/
 tmp/
 logs/
+data/
+apps/policy-service/data/
 
 # Go
 bin/

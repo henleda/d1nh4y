@@ -15,6 +15,14 @@ class SimulationResult:
     affected_workloads: List[str]
     blocked_events: int
 
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "policy_name": self.policy_name,
+            "total_events": self.total_events,
+            "affected_workloads": self.affected_workloads,
+            "blocked_events": self.blocked_events,
+        }
+
 
 def simulate_policy(policy_ir: Dict[str, Any], events: Iterable[Dict[str, Any]]) -> SimulationResult:
     """Rudimentary simulation that counts affected workloads and blocked events.

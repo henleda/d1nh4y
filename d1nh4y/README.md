@@ -27,10 +27,54 @@ This repository contains the MVP implementation of d1nh4y, a no-code policy auth
    - `make dev-policy-service`
    - `make dev-simulator`
    - `make dev-ui`
+   - or run `make dev-stack` to launch all three with live logs in `logs/`
 
-### Next Steps
-- Define the policy IR schema and code generators.
-- Scaffold API endpoints for policy CRUD and simulation requests.
-- Implement a minimal React canvas for policy block composition.
-- Add automated tests and linting for each language stack.
+### Configuration
 
+The policy service persists data to SQLite by default. Override the path with:
+
+```
+POLICY_SERVICE_DB_PATH=/absolute/path/to/policies.db make dev-policy-service
+```
+
+Set `POLICY_SIMULATOR_URL` (defaults to `http://127.0.0.1:9000`) to point at the Python simulator API. Use `disable` to skip simulator integration entirely.
+Set `VITE_POLICY_SERVICE_URL` in `apps/ui` (defaults to `http://localhost:8080`) when running the React dev server so the front-end can talk to the Go policy service.
+
+The API now exposes:
+- `GET /policies`
+- `POST /policies`
+- `GET /policies/{id}`
+- `DELETE /policies/{id}`
+- `POST /simulations`
+- `GET /evidence`
+- `GET /recipes`
+- `GET /recipes/{id}`
+- `POST /recipes/{id}/apply`
+
+### Quality Checks
+
+Run the aggregated lint tasks:
+```
+make lint
+```
+This runs `go vet`, compiles Python modules, and executes the UI ESLint rules.
+
+Execute the cross-language test suite:
+```
+make test
+```
+This triggers `go test`, Python `pytest`, and a UI lint pass.
+
+### Demo Stack via Docker Compose
+
+Build and start all services (policy service, simulator, UI) in one shot:
+```
+make docker-up
+```
+Then visit `http://localhost:5173` for the UI and the Go API at `http://localhost:8080`.
+
+Stop the stack when finished:
+```
+make docker-down
+```
+Use `make docker-logs` to tail container logs during demos.

@@ -15,3 +15,8 @@ func generateID() string {
 	return hex.EncodeToString(buf)
 }
 
+// GenerateID exposes the identifier helper for other packages.
+func GenerateID() string {
+	return generateID()
+}
+

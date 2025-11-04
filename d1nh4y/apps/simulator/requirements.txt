@@ -1,2 +1,4 @@
-# Placeholder dependencies for the simulator service.
+fastapi>=0.112,<0.113
+pytest>=8.0,<9.0
+uvicorn[standard]>=0.30,<0.31
 
